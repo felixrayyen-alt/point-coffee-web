@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Point Coffee | Taste the Energy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.34/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/split-type"></script>
+</head>
+
+<body>
+
+    <div id="preloader">
+        <div class="loader-content text-center">
+            <h1 class="loader-text">BREWING... <span id="progress">0%</span></h1>
+            <div class="loader-bar-bg mx-auto">
+                <div class="loader-bar" id="loader-bar"></div>
+            </div>
+            <p id="error-log" class="text-danger mt-2" style="font-size: 12px;"></p>
+        </div>
+    </div>
+
+    <header class="d-flex justify-content-between align-items-center px-4 py-3 fixed-top w-100"
+        style="z-index: 100; background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent);">
+
+        <div class="logo text-white"
+            style="font-weight: 900; font-size: 1.3rem; white-space: nowrap; letter-spacing: 2px;">
+            POINT COFFEE
+        </div>
+
+        <button id="menu-btn" class="btn text-white px-4"
+            style="font-weight: 900; font-size: 1rem; letter-spacing: 2px; border: none; background: transparent;">MENU</button>
+    </header>
+
+    <div id="menu-overlay">
+        <ul class="menu-links list-unstyled text-center">
+            <li><a href="index.html" class="text-decoration-none">HOME</a></li>
+            <li><a href="#about-section" class="text-decoration-none">ABOUT</a></li>
+            <li><a href="#menu-section" class="text-decoration-none">MENU</a></li>
+            <li><a href="#footer-section" class="text-decoration-none">CONTACT</a></li>
+        </ul>
+    </div>
+
+    <main>
+        <section id="hero-container" class="overflow-hidden" style="background: #000;">
+            <canvas id="hero-canvas"></canvas>
+            <div class="hero-text position-absolute top-50 start-50 translate-middle text-center w-100 px-3">
+                <h1 class="display-1 mb-3 text-white"
+                    style="font-weight: 900; letter-spacing: 2px; font-size: clamp(3rem, 8vw, 6rem);">POINT COFFEE</h1>
+                <p class="fs-4 text-white" style="opacity: 0.7; font-weight: 400;">Premium Coffee, Anytime, Anywhere.
+                </p>
+            </div>
+        </section>
+
+        <section class="stats-section py-5 my-5">
+            <div class="container text-center">
+                <div class="row g-4 justify-content-center">
+                    <div class="col-6 col-md-4">
+                        <h2 class="display-4 fw-bold text-accent"><span class="counter" data-target="100">0</span>%</h2>
+                        <p class="text-secondary">Arabica Beans</p>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <h2 class="display-4 fw-bold text-accent"><span class="counter" data-target="20">0</span></h2>
+                        <p class="text-secondary">Bar Pressure</p>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <h2 class="display-4 fw-bold text-accent"><span class="counter" data-target="500">0</span>+</h2>
+                        <p class="text-secondary">Outlets</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about-section" class="pt-5 pb-3 mt-5 mb-0 position-relative"
+            style="background: url('assets/background-upscaled.png') center/cover fixed;">
+            <div
+                style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 0;">
+            </div>
+
+            <div class="container position-relative" style="z-index: 1;">
+                <div class="about-glass-box p-4 p-md-5 mx-auto rounded-4">
+                    <h2 class="fw-bold display-5 text-accent text-center mb-4 about-title">About Us</h2>
+                    <div class="about-text-container">
+                        <p class="fs-5 text-light about-paragraph">The ambiance at Point Coffee is what truly sets it
+                            apart. It's designed to offer a calm, comfortable experience, with a mix of modern and
+                            traditional decor that gives the space a warm and inviting vibe. Whether you're sitting by
+                            the window enjoying a view of the street or in a quieter corner with a laptop, the cafe
+                            makes sure you're able to relax while sipping on your favorite coffee blend.</p>
+
+                        <p class="fs-5 text-light about-paragraph">Their menu is simple yet effective, offering a
+                            variety of drinks to suit all tastes. Whether you’re a fan of classic espresso drinks or
+                            something more adventurous, like a signature iced coffee, Point Coffee has something to keep
+                            you satisfied. Their baristas are skilled, and you can really taste the quality in every
+                            cup, whether you're after a strong black coffee or a creamy latte.</p>
+
+                        <p class="fs-5 text-light about-paragraph">Beyond just the coffee, the food menu also offers a
+                            few delightful options that pair wonderfully with your drink. From light bites like
+                            sandwiches and pastries to heartier meals, it’s easy to find something to complement your
+                            coffee. The food is fresh and well-prepared, and it doesn’t hurt that the staff is friendly
+                            and always ready to assist you.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="bento-section pt-3 pb-5">
+            <div class="container">
+                <div class="row g-4 bento-grid">
+                    <div class="col-12 col-lg-8">
+                        <div class="bento-card spotlight w-100">
+                            <div class="bento-bg" style="background-image: url('assets/biji-kopi.jpg');"></div>
+                            <div class="bento-content">
+                                <h3>100% Arabica</h3>
+                                <p>Biji kopi murni tanpa campuran, rasa lebih bold.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-4">
+                        <div class="bento-card spotlight w-100">
+                            <div class="bento-bg" style="background-image: url('assets/brewing.jpg');"></div>
+                            <div class="bento-content">
+                                <h3>Smart Brewing</h3>
+                                <p>Diekstrak dengan tekanan 20-bar presisi tinggi.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-4">
+                        <div class="bento-card spotlight w-100">
+                            <div class="bento-bg" style="background-image: url('assets/grabandgo.jpg');"></div>
+                            <div class="bento-content">
+                                <h3>Grab and go</h3>
+                                <p>Kualitas premium diracik cepat. Grab, sip, and go.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-8">
+                        <div class="bento-card spotlight w-100">
+                            <video class="bento-video" autoplay muted playsinline loop>
+                                <source src="assets/splashing-milk.mp4" type="video/mp4">
+                                <img src="assets/fresh-milk-fallback.jpg" alt="Fresh Milk">
+                            </video>
+                            <div class="bento-content">
+                                <h3>100% Pure Dairy</h3>
+                                <p>Hanya menggunakan susu sapi segar setiap harinya. Tanpa krimer, manis alami yang
+                                    sempurna.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="menu-section" class="pt-5 pb-0 mt-5">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="fw-bold display-5 text-accent">Our Menu</h2>
+                    <p class="text-secondary fs-5">Crafted to perfection, just for you.</p>
+                </div>
+
+                <div class="row g-5">
+                    <div class="col-12 col-lg-6">
+                        <div class="menu-category">
+                            <h3 class="fw-bold border-bottom border-secondary pb-2 mb-4">COFFEE</h3>
+                            <div class="menu-item d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h5 class="mb-1">Iced Latte</h5><small class="text-secondary">Freshly Made from 100%
+                                        Indonesian Coffee Beans</small>
+                                </div>
+                                <div class="menu-price">25.000</div>
+                            </div>
+                            <div class="menu-item d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h5 class="mb-1">Hot Latte</h5><small class="text-secondary">Freshly Made from 100%
+                                        Indonesian Coffee Beans</small>
+                                </div>
+                                <div class="menu-price">20.000</div>
+                            </div>
+                            <div class="menu-item d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h5 class="mb-1">Iced Cappuccino</h5><small class="text-secondary">Freshly Made from
+                                        100% Indonesian Coffee Beans</small>
+                                </div>
+                                <div class="menu-price">25.000</div>
+                            </div>
+                            <div class="menu-item d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h5 class="mb-1">Hot Cappuccino</h5><small class="text-secondary">Freshly Made from
+                                        100% Indonesian Coffee Beans</small>
+                                </div>
+                                <div class="menu-price">20.000</div>
+                            </div>
+                            <div class="menu-item d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h5 class="mb-1">Iced Long Black/Americano</h5><small class="text-secondary">Freshly
+                                        Made from 100% Indonesian Coffee Beans</small>
+                                </div>
+                                <div class="menu-price">25.000</div>
+                            </div>
+                            <div class="menu-item d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h5 class="mb-1">Hot Long Black/Americano</h5><small class="text-secondary">Freshly
+                                        Made from 100% Indonesian Coffee Beans</small>
+                                </div>
+                                <div class="menu-price">20.000</div>
+                            </div>
+                            <div class="menu-item d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h5 class="mb-1">Iced Mocha</h5><small class="text-secondary">Freshly Made from 100%
+                                        Indonesian Coffee Beans</small>
+                                </div>
+                                <div class="menu-price">25.000</div>
+                            </div>
+                            <div class="menu-item d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h5 class="mb-1">Hot Mocha</h5><small class="text-secondary">Freshly Made from 100%
+                                        Indonesian Coffee Beans</small>
+                                </div>
+                                <div class="menu-price">20.000</div>
+                            </div>
+                            <div class="menu-item d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h5 class="mb-1">Hot Flat White</h5><small class="text-secondary">Freshly Made from
+                                        100% Indonesian Coffee Beans</small>
+                                </div>
+                                <div class="menu-price">20.000</div>
+                            </div>
+                            <div class="menu-item d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h5 class="mb-1">Iced Dolce</h5><small class="text-secondary">Freshly Made from 100%
+                                        Indonesian Coffee Beans</small>
+                                </div>
+                                <div class="menu-price">25.000</div>
+                            </div>
+                            <div class="menu-item d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h5 class="mb-1">Hot Dolce</h5><small class="text-secondary">Freshly Made from 100%
+                                        Indonesian Coffee Beans</small>
+                                </div>
+                                <div class="menu-price">20.000</div>
+                            </div>
+                            <div class="menu-item d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h5 class="mb-1">Iced Palm Sugar Latte</h5><small class="text-secondary">Freshly
+                                        Made from 100% Indonesian Coffee Beans</small>
+                                </div>
+                                <div class="menu-price">25.000</div>
+                            </div>
+                            <div class="menu-item d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h5 class="mb-1">Hot Palm Sugar Latte</h5><small class="text-secondary">Freshly Made
+                                        from 100% Indonesian Coffee Beans and Palm Sugar</small>
+                                </div>
+                                <div class="menu-price">20.000</div>
+                            </div>
+                            <div class="menu-item d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h5 class="mb-1">Espresso</h5><small class="text-secondary">Freshly Made from 100%
+                                        Indonesian Coffee Beans</small>
+                                </div>
+                                <div class="menu-price">12.000</div>
+                            </div>
+                            <div class="menu-item d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h5 class="mb-1">Doppio</h5><small class="text-secondary">Freshly Made from 100%
+                                        Indonesian Coffee Beans</small>
+                                </div>
+                                <div class="menu-price">20.000</div>
+                            </div>
+                            <div class="menu-item d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h5 class="mb-1">Piccolo</h5><small class="text-secondary">Freshly Made from 100%
+                                        Indonesian Coffee Beans</small>
+                                </div>
+                                <div class="menu-price">15.000</div>
+                            </div>
+                            <div class="menu-item d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h5 class="mb-1">Affogato</h5><small class="text-secondary">Ice Cream with Espresso
+                                        shot</small>
+                                </div>
+                                <div class="menu-price">18.000</div>
+                            </div>
+                        </div>
+
+                        <div class="menu-category">
+                            <h3 class="fw-bold border-bottom border-secondary pb-2 mb-4">FRAPPE SERIES</h3>
+                            <div class="menu-item d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h5 class="mb-1">Cookies & Cream</h5>
+                                </div>
+                                <div class="menu-price">30.000</div>
+                            </div>
+                            <div class="menu-item d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h5 class="mb-1">Caramel</h5>
+                                </div>
+                                <div class="menu-price">30.000</div>
+                            </div>
+                            <div class="menu-item d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h5 class="mb-1">Avocadoffee</h5>
+                                </div>
+                                <div class="menu-price">30.000</div>
+                            </div>
+                            <div class="menu-item d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h5 class="mb-1">Chocolate</h5>
+                                </div>
+                                <div class="menu-price">30.000</div>
+                            </div>
+                            <div class="menu-item d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h5 class="mb-1">Matcha</h5>
+                                </div>
+                                <div class="menu-price">30.000</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-lg-6">
+                        <div class="menu-category">
+                            <h3 class="fw-bold border-bottom border-secondary pb-2 mb-4">TEA</h3>
+                            <div class="menu-item d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h5 class="mb-1">Hot Brewed Tea</h5><small
+                                        class="text-secondary">Peach/Lychee/Lemon</small>
+                                </div>
+                                <div class="menu-price">15.000</div>
+                            </div>
+                            <div class="menu-item d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h5 class="mb-1">Iced Brewed Tea</h5><small
+                                        class="text-secondary">Peach/Lychee/Lemon</small>
+                                </div>
+                                <div class="menu-price">18.000</div>
+                            </div>
+                            <div class="menu-item d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h5 class="mb-1">Earlgrey</h5><small class="text-secondary">(Cold) / (Hot)</small>
+                                </div>
+                                <div class="menu-price">18K / 15K</div>
+                            </div>
+                            <div class="menu-item d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h5 class="mb-1">Chamomile</h5><small class="text-secondary">(Cold) / (Hot)</small>
+                                </div>
+                                <div class="menu-price">18K / 15K</div>
+                            </div>
+                            <div class="menu-item d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h5 class="mb-1">Rose & Roselle</h5><small class="text-secondary">(Cold) /
+                                        (Hot)</small>
+                                </div>
+                                <div class="menu-price">18K / 15K</div>
+                            </div>
+                            <div class="menu-item d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h5 class="mb-1">Mixed Fruit Oolong</h5><small class="text-secondary">(Cold) /
+                                        (Hot)</small>
+                                </div>
+                                <div class="menu-price">18K / 15K</div>
+                            </div>
+                        </div>
+
+                        <div class="menu-category">
+                            <h3 class="fw-bold border-bottom border-secondary pb-2 mb-4">#KOPIBAPER <small
+                                    class="fs-6">(Bawa Pergi)</small></h3>
+                            <div class="menu-item d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h5 class="mb-1">Cold Brew (All Variant)</h5><small
+                                        class="text-secondary">Original/Black/Caramel/Hazelnut/Palm Sugar</small>
+                                </div>
+                                <div class="menu-price">20.000</div>
+                            </div>
+                            <div class="menu-item d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h5 class="mb-1">Espresso (All Variant)</h5><small
+                                        class="text-secondary">Original/Kopi Jadul/Caramel/Hazelnut/Palm Sugar</small>
+                                </div>
+                                <div class="menu-price">18.000</div>
+                            </div>
+                        </div>
+
+                        <div class="menu-category">
+                            <h3 class="fw-bold border-bottom border-secondary pb-2 mb-4">MILK SERIES</h3>
+                            <div class="menu-item d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h5 class="mb-1">Matcha</h5><small class="text-secondary">(Iced) / (Hot)</small>
+                                </div>
+                                <div class="menu-price">25K / 20K</div>
+                            </div>
+                            <div class="menu-item d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h5 class="mb-1">Chocolate</h5><small class="text-secondary">(Iced) / (Hot)</small>
+                                </div>
+                                <div class="menu-price">25K / 20K</div>
+                            </div>
+                            <div class="menu-item d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h5 class="mb-1">Sakura (Cold)</h5>
+                                </div>
+                                <div class="menu-price">25.000</div>
+                            </div>
+                        </div>
+
+                        <div class="menu-category">
+                            <h3 class="fw-bold border-bottom border-secondary pb-2 mb-4">#MILIKINDONESIA</h3>
+                            <div class="menu-item d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h5 class="mb-1">Es Loreng (Cold)</h5>
+                                </div>
+                                <div class="menu-price">25.000</div>
+                            </div>
+                            <div class="menu-item d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h5 class="mb-1">Kopi Pandan (Cold)</h5>
+                                </div>
+                                <div class="menu-price">25.000</div>
+                            </div>
+                            <div class="menu-item d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h5 class="mb-1">Kiwi Pandan (Cold)</h5>
+                                </div>
+                                <div class="menu-price">25.000</div>
+                            </div>
+                        </div>
+
+                        <div class="menu-category">
+                            <h3 class="fw-bold border-bottom border-secondary pb-2 mb-4">ADDITIONAL TOPPINGS</h3>
+                            <div class="menu-item d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h5 class="mb-1">Jelly</h5><small
+                                        class="text-secondary">Coffee/Tropical/Konnyaku</small>
+                                </div>
+                                <div class="menu-price">+3.000</div>
+                            </div>
+                            <div class="menu-item d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h5 class="mb-1">Syrup</h5><small
+                                        class="text-secondary">Caramel/Hazelnut/Vanilla</small>
+                                </div>
+                                <div class="menu-price">+3.000</div>
+                            </div>
+                            <div class="menu-item d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h5 class="mb-1">Sauce</h5><small class="text-secondary">Caramel/Chocolate</small>
+                                </div>
+                                <div class="menu-price">+3.000</div>
+                            </div>
+                            <div class="menu-item d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h5 class="mb-1">Espresso Shot</h5>
+                                </div>
+                                <div class="menu-price">+5.000</div>
+                            </div>
+                            <div class="menu-item d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <h5 class="mb-1">Whipped Cream</h5>
+                                </div>
+                                <div class="menu-price">+5.000</div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="testimonial-section pt-0 pb-5 my-0">
+            <div class="container">
+                <div class="testi-header text-center mb-5">
+                    <h2 class="fw-bold display-5">What They Say</h2>
+                    <p class="text-secondary fs-5">Pengalaman nyata dari para penikmat kopi sejati.</p>
+                </div>
+                <div class="row g-4 testi-container">
+                    <div class="col-12 col-md-4">
+                        <div class="testi-card h-100">
+                            <p class="quote">"Kopinya beneran bold dan kerasa banget bedanya. Smart brewing-nya bukan
+                                cuma gimmick, Di Kudus gak ada yang ngalahin Point Coffee"</p>
+                            <h4 class="author">— Krisna, Reverse Engineer</h4>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="testi-card h-100">
+                            <p class="quote">"Jujur di Riau baru kali ini ada kopi seenak ini😭😭. Pilihan biji
+                                Arabica-nya juara."</p>
+                            <h4 class="author">— Adha Joy, Photographer</h4>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="testi-card h-100">
+                            <p class="quote">"Tempat nongkrong favorit sekarang. Susunya selalu fresh dan eco-friendly
+                                cup-nya bikin respect sama brand ini."</p>
+                            <h4 class="author">— Adib, Influencer</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="footer-section" class="footer py-5 text-center border-top border-secondary">
+        <h2 class="fw-bold mb-4">POINT COFFEE</h2>
+
+        <div class="social-links mb-4 d-flex justify-content-center gap-4">
+            <a href="https://www.instagram.com/pointcoffeeid?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+                target="_blank" class="text-secondary hover-accent" style="transition: color 0.3s ease;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                    class="bi bi-instagram" viewBox="0 0 16 16">
+                    <path
+                        d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.036 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334" />
+                </svg>
+            </a>
+            <a href="https://www.tiktok.com/@pointcoffeeid?is_from_webapp=1&sender_device=pc" target="_blank"
+                class="text-secondary hover-accent" style="transition: color 0.3s ease;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-tiktok"
+                    viewBox="0 0 16 16">
+                    <path
+                        d="M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5v2a3 3 0 1 0 3 3z" />
+                </svg>
+            </a>
+            <a href="https://www.youtube.com/@pointcoffeeid" target="_blank" class="text-secondary hover-accent"
+                style="transition: color 0.3s ease;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" class="bi bi-youtube"
+                    viewBox="0 0 16 16">
+                    <path
+                        d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.052-.072 1.972l-.008.104-.022.261-.01.104c-.048.519-.119 1.023-.22 1.402a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z" />
+                </svg>
+            </a>
+        </div>
+
+        <p class="text-secondary mb-0">&copy; 2026 Point Coffee. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>`
+</body>
+
+</html>
